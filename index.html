@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8">
+<title>Mein Weinkeller</title>
+<meta name="claude:search" content="Ein Weinkeller-Verzeichnis fürs iPhone. Man erfasst Flaschen nach Weiß, Rot, Rosé, Secco, Sekt und Traubensaft, zählt den Bestand und findet zu jedem Gericht den passenden Wein als Rangliste. Weinrote Kopfzeile mit sechs Flaschen als Filter. Auch: Wine cellar tracker, food pairing.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#5c0f2b">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Weinkeller">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<style>
+:root{color-scheme:light;--bg:#fff;--ink:#260a16;--mut:#6e5560;--line:#eadfe3;--soft:#f8f0f3;--wine:#5c0f2b;--act:#8a1740;--gold:#f0c348}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#170a10;--ink:#fbeef3;--mut:#c0a3ae;--line:#3d2430;--soft:#281520;--wine:#4a0c23;--act:#f08fb0}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#170a10;--ink:#fbeef3;--mut:#c0a3ae;--line:#3d2430;--soft:#281520;--wine:#4a0c23;--act:#f08fb0}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%;padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;touch-action:manipulation;border:0;background:none;padding:0}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+button:active{opacity:.6}
+.w{max-width:720px;margin:auto;padding-inline:max(16px,env(safe-area-inset-left,0px)) max(16px,env(safe-area-inset-right,0px))}
+header{background:var(--wine);color:#fff;padding-top:calc(16px + env(safe-area-inset-top,0px))}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+h1{font-size:32px;line-height:1.05;margin:0;letter-spacing:-.02em}
+h2{font-size:20px;margin:26px 0 6px;line-height:1.2}
+h3{font-size:16px;margin:20px 0 6px}
+p{margin:6px 0}.mut{color:var(--mut);font-size:14px}
+.menu{flex:none;min-height:44px;padding:0 14px;border-radius:22px;background:#ffffff24;color:#fff}
+#rack{display:grid;grid-template-columns:repeat(6,1fr);gap:2px;padding-top:14px}
+#rack button{color:#fff;text-align:center;padding:4px 0 8px;font-size:13px;line-height:1.25;border-bottom:4px solid transparent}
+#rack svg{display:block;height:112px;margin:auto;max-width:100%}
+#rack b{display:block;font-size:20px}
+#rack [aria-pressed=true]{border-color:var(--gold)}
+#rack.on [aria-pressed=false]{opacity:.5}
+.bar{display:flex;gap:10px;margin:16px 0 4px}
+input,select,textarea{width:100%;min-height:46px;border:1px solid var(--line);border-radius:12px;background:var(--soft);padding:10px 12px;font-size:16px;-webkit-appearance:none;appearance:none}
+.bar select{width:auto;flex:none;max-width:44%}
+.row{display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--line);min-height:68px}
+.row>.go{flex:1;display:flex;align-items:center;gap:12px;text-align:left;padding:10px 0;min-height:68px}
+.go span{display:block}.go strong{display:block;line-height:1.25;overflow-wrap:anywhere}
+.dot{flex:none;width:12px;height:40px;border-radius:6px}
+.cnt{display:flex;align-items:center;flex:none}
+.cnt button{width:44px;height:44px;font-size:24px;color:var(--act)}
+.cnt b{min-width:24px;text-align:center;font-size:18px}
+.tag{display:inline-block!important;background:var(--gold);color:#2b1a00;font-size:13px;border-radius:6px;padding:1px 7px;margin-top:3px}
+.rank{flex:none;width:34px;font-size:26px;font-weight:800;text-align:center;color:var(--act)}
+.meter{height:8px;border-radius:4px;background:var(--line);overflow:hidden;margin-top:6px}
+.meter i{display:block;height:100%;background:var(--act);border-radius:4px}
+.fit{display:grid;grid-template-columns:minmax(0,1fr) 84px;gap:4px 12px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line);width:100%;text-align:left}
+.fit .meter{margin:0}.fit small{grid-column:1/-1;color:var(--mut);font-size:14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{min-height:44px;padding:8px 14px;border-radius:22px;background:var(--soft);border:1px solid var(--line)}
+.chips .hot{background:var(--act);border-color:var(--act);color:var(--bg);font-weight:600}
+.chips [aria-pressed=true]{background:var(--ink);color:var(--bg)}
+#v-keller{padding-bottom:72px}
+.empty{padding:36px 0;text-align:center}
+.pri,.sec{min-height:50px;padding:10px 20px;border-radius:14px;font-weight:600}
+.pri{background:var(--act);color:var(--bg)}.sec{background:var(--soft);border:1px solid var(--line)}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0}.btns>*{flex:1 1 130px}
+nav{position:fixed;inset:auto 0 0;background:var(--bg);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px);z-index:2}
+nav .w{display:grid;grid-template-columns:repeat(3,1fr)}
+nav button{min-height:62px;font-size:14px;color:var(--mut)}
+nav svg{display:block;margin:0 auto 2px;width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+nav [aria-current=page]{color:var(--act);font-weight:700}
+#add{position:fixed;right:max(18px,calc(50vw - 350px));bottom:calc(78px + env(safe-area-inset-bottom,0px));background:var(--act);color:var(--bg);height:54px;padding:0 22px;border-radius:27px;font-weight:700;box-shadow:0 4px 14px #0005;z-index:2}
+dialog{border:0;padding:0;margin:auto auto 0;width:100%;max-width:720px;max-height:92vh;max-height:92dvh;background:var(--bg);color:var(--ink);border-radius:20px 20px 0 0;overflow:auto;overscroll-behavior:contain}
+dialog::backdrop{background:#1a040d99}
+dialog>div{padding:0 max(16px,env(safe-area-inset-left,0px)) calc(20px + env(safe-area-inset-bottom,0px))}
+.dh{position:sticky;top:0;background:var(--bg);display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;z-index:1}
+.dh h2{margin:0;font-size:22px;overflow-wrap:anywhere}.dh button{min-height:44px;color:var(--act);font-weight:600;flex:none}
+label{display:block;font-size:14px;color:var(--mut);margin-top:12px}label input,label select,label textarea{margin-top:4px;color:var(--ink)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px}
+#toast{position:fixed;left:16px;right:16px;bottom:calc(142px + env(safe-area-inset-bottom,0px));max-width:480px;margin:auto;background:var(--ink);color:var(--bg);border-radius:14px;padding:6px 8px 6px 16px;display:flex;align-items:center;justify-content:space-between;min-height:52px;z-index:5}
+#toast button{min-height:44px;padding:0 12px;font-weight:700}
+@media(prefers-reduced-motion:no-preference){dialog[open]{animation:up .22s ease-out}@keyframes up{from{transform:translateY(40px);opacity:0}}}
+</style></head><body>
+<header><div class="w"><div class="top"><h1 id="title">Mein Weinkeller</h1><button class="menu" id="menu">Sicherung</button></div><div id="rack"></div></div></header>
+<main class="w">
+<section id="v-keller"><div class="bar"><input id="q" type="search" placeholder="Wein, Winzer, Lagerort" aria-label="Keller durchsuchen"><select id="sort" aria-label="Sortieren"><option value="art">Nach Art</option><option value="name">Name</option><option value="sorte">Rebsorte</option><option value="winzer">Winzer</option><option value="alt">Älteste zuerst</option><option value="bis">Bald trinken</option><option value="viel">Meiste Flaschen</option><option value="note">Beste Bewertung</option></select></div><div id="list"></div></section>
+<section id="v-essen" hidden><div class="bar"><input id="eq" type="search" placeholder="Was gibt es zu essen?" aria-label="Gericht suchen"></div><div id="food"></div></section>
+<section id="v-sorten" hidden><div class="bar"><input id="sq" type="search" placeholder="Rebsorte suchen" aria-label="Rebsorte suchen"></div><div id="lex"></div></section>
+</main>
+<button id="add">Wein aufnehmen</button>
+<nav aria-label="Bereiche"><div class="w">
+<button data-v="keller"><svg viewBox="0 0 24 24"><path d="M10 2h4v6l2 3v10a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1V11l2-3zM8 14h8"/></svg>Keller</button>
+<button data-v="essen"><svg viewBox="0 0 24 24"><path d="M6 2v7a2 2 0 0 0 4 0V2M8 11v11M17 22V2c-3 2-4 6-4 11h4"/></svg>Zum Essen</button>
+<button data-v="sorten"><svg viewBox="0 0 24 24"><circle cx="8" cy="10" r="3"/><circle cx="16" cy="10" r="3"/><circle cx="12" cy="16" r="3"/><path d="M12 7c0-3 1-4 3-5"/></svg>Sorten</button></div></nav>
+<dialog id="dlg" aria-labelledby="dt"><div id="db"></div></dialog>
+<div id="toast" role="status" hidden></div>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body></html>
